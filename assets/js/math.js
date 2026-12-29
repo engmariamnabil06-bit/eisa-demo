@@ -119,14 +119,17 @@
       var facade = lessonEl.querySelector('.vplay');
       if (!facade) return;
       facade.remove();
-      var host = document.createElement('div');
-      host.id = 'ytplayer';
-      lessonEl.insertBefore(host, lessonEl.firstChild);
+      var id = lessonEl.getAttribute('data-vid');
+      var frame = document.createElement('iframe');
+      frame.id = 'ytframe';
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + id +
+        '?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+      frame.title = lessonEl.getAttribute('data-title') || 'Lesson video';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      frame.allowFullscreen = true;
+      lessonEl.insertBefore(frame, lessonEl.firstChild);
       loadApi(function () {
-        yt = new YT.Player(host, {
-          videoId: lessonEl.getAttribute('data-vid'),
-          host: 'https://www.youtube-nocookie.com',
-          playerVars: { autoplay: 1, rel: 0, playsinline: 1, origin: location.origin },
+        yt = new YT.Player('ytframe', {
           events: {
             onReady: function (e) { e.target.playVideo(); },
             onStateChange: function (e) {
