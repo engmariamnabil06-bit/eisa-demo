@@ -42,6 +42,23 @@
   });
 
 
+  /* youtube facade: swap in the player only when the student presses play */
+  var player = document.getElementById('player');
+  if (player) {
+    player.addEventListener('click', function () {
+      if (player.dataset.loaded === '1') return;
+      player.dataset.loaded = '1';
+      var id = player.getAttribute('data-vid');
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+      frame.title = player.getAttribute('data-title') || 'Lesson video';
+      frame.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      frame.allowFullscreen = true;
+      player.innerHTML = '';
+      player.appendChild(frame);
+    });
+  }
+
   /* single practice question on the lesson page */
   var practice = document.getElementById('practice');
   if (practice) {
