@@ -46,12 +46,13 @@
     <div style="display:grid;gap:20px">
       <div class="panel">
         <h3>اعمل امتحان</h3>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px"><div class="field"><label>اسم الامتحان</label><input type="text" value="الحد الجبري — امتحان سريع"></div><div class="field"><label>الصف</label><select><option>أولى إعدادي</option><option>السادس الابتدائي</option><option>الخامس الابتدائي</option><option>الثالث الابتدائي</option></select></div><div class="field"><label>الوحدة</label><select><option>الحد والتعبير الجبري</option><option>تبسيط التعابير</option><option>الصيغ والتناسب</option><option>التحليل</option></select></div><div class="field"><label>عدد الأسئلة</label><select><option>٥</option><option>١٠</option><option>١٥</option><option>٢٠</option></select></div><div class="field"><label>الوقت</label><select><option>١٠ دقايق</option><option>٢٠ دقيقة</option><option>٣٠ دقيقة</option><option>٤٥ دقيقة</option></select></div></div>
-        <button class="btn btn-solid btn-sm" style="margin-top:8px" type="button">أنشئ الامتحان</button>
+        <div id="exf" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px"><div class="field"><label>اسم الامتحان</label><input type="text" value="الحد الجبري — امتحان سريع"></div><div class="field"><label>الصف</label><select><option>أولى إعدادي</option><option>السادس الابتدائي</option><option>الخامس الابتدائي</option><option>الثالث الابتدائي</option></select></div><div class="field"><label>الوحدة</label><select><option>الحد والتعبير الجبري</option><option>تبسيط التعابير</option><option>الصيغ والتناسب</option><option>التحليل</option></select></div><div class="field"><label>عدد الأسئلة</label><select><option>٥</option><option>١٠</option><option>١٥</option><option>٢٠</option></select></div><div class="field"><label>الوقت</label><select><option>١٠ دقايق</option><option>٢٠ دقيقة</option><option>٣٠ دقيقة</option><option>٤٥ دقيقة</option></select></div></div>
+        <button class="btn btn-solid btn-sm" style="margin-top:8px" type="button" onclick="window.mkExam&&window.mkExam()">أنشئ الامتحان</button>
       </div>
       <div class="panel">
         <h3>امتحاناتك</h3>
-        <div style="display:grid;gap:8px"><div class="lesson-row"><span>الحد الجبري — امتحان سريع</span><span class="lk">٥ أسئلة · ١٠ دقايق · أولى إعدادي</span></div><div class="lesson-row"><span>التعبير الجبري — امتحان سريع</span><span class="lk">٥ أسئلة · ١٠ دقايق · أولى إعدادي</span></div><div class="lesson-row"><span>اختبار الوحدة ١</span><span class="lk">١٥ سؤال · ٣٠ دقيقة · أولى إعدادي</span></div></div>
+        <div style="display:grid;gap:8px" id="exlist"><div class="lesson-row"><span>الحد الجبري — امتحان سريع</span><span class="lk">٥ أسئلة · ١٠ دقايق · أولى إعدادي</span></div><div class="lesson-row"><span>التعبير الجبري — امتحان سريع</span><span class="lk">٥ أسئلة · ١٠ دقايق · أولى إعدادي</span></div><div class="lesson-row"><span>اختبار الوحدة ١</span><span class="lk">١٥ سؤال · ٣٠ دقيقة · أولى إعدادي</span></div></div>
+        <p class="note" id="exmsg" style="margin:10px 0 0" hidden></p>
       </div>
       <div class="panel">
         <h3>نتايج الفصل</h3>
@@ -65,7 +66,19 @@
       <a class="btn btn-line btn-sm" style="margin-top:16px;width:100%" href="dashboard.ar.html">لوحة الطالب</a>
     </div>
   </div>
-</section>
+</section><script>
+window.mkExam=function(){
+  var f=document.getElementById('exf'); if(!f) return;
+  var v=[].map.call(f.querySelectorAll('input,select'),function(el){return (el.value||'').trim()});
+  var list=document.getElementById('exlist'), msg=document.getElementById('exmsg');
+  if(!v[0]){ if(msg){msg.hidden=false;msg.textContent='اكتب اسم الامتحان الأول.';} return; }
+  var row=document.createElement('div'); row.className='lesson-row';
+  var a=document.createElement('span'); a.textContent=v[0];
+  var b=document.createElement('span'); b.className='lk'; b.textContent=v[3]+' · '+v[4]+' · '+v[1];
+  row.appendChild(a); row.appendChild(b); list.appendChild(row);
+  if(msg){msg.hidden=false;msg.textContent='اتضاف لامتحاناتك. مفيش حاجة بتتبعت لأي مكان: الصفحة دي شغالة جوه المتصفح.';}
+};
+</script>
 <footer class="ft">
   <div class="wrap">
     <div class="ft-in">

@@ -46,12 +46,13 @@
     <div style="display:grid;gap:20px">
       <div class="panel">
         <h3>Set an exam</h3>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px"><div class="field"><label>Exam name</label><input type="text" value="The algebraic term — quick exam"></div><div class="field"><label>Grade</label><select><option>Prep 1</option><option>Grade 6</option><option>Grade 5</option><option>Grade 3</option></select></div><div class="field"><label>Unit</label><select><option>The algebraic term and expression</option><option>Simplifying expressions</option><option>Formulas and proportion</option><option>Factorising</option></select></div><div class="field"><label>Questions</label><select><option>5</option><option>10</option><option>15</option><option>20</option></select></div><div class="field"><label>Time allowed</label><select><option>10 minutes</option><option>20 minutes</option><option>30 minutes</option><option>45 minutes</option></select></div></div>
-        <button class="btn btn-solid btn-sm" style="margin-top:8px" type="button">Create the exam</button>
+        <div id="exf" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px"><div class="field"><label>Exam name</label><input type="text" value="The algebraic term — quick exam"></div><div class="field"><label>Grade</label><select><option>Prep 1</option><option>Grade 6</option><option>Grade 5</option><option>Grade 3</option></select></div><div class="field"><label>Unit</label><select><option>The algebraic term and expression</option><option>Simplifying expressions</option><option>Formulas and proportion</option><option>Factorising</option></select></div><div class="field"><label>Questions</label><select><option>5</option><option>10</option><option>15</option><option>20</option></select></div><div class="field"><label>Time allowed</label><select><option>10 minutes</option><option>20 minutes</option><option>30 minutes</option><option>45 minutes</option></select></div></div>
+        <button class="btn btn-solid btn-sm" style="margin-top:8px" type="button" onclick="window.mkExam&&window.mkExam()">Create the exam</button>
       </div>
       <div class="panel">
         <h3>Your exams</h3>
-        <div style="display:grid;gap:8px"><div class="lesson-row"><span>The algebraic term — quick exam</span><span class="lk">5 questions · 10 minutes · Prep 1</span></div><div class="lesson-row"><span>The algebraic expression — quick exam</span><span class="lk">5 questions · 10 minutes · Prep 1</span></div><div class="lesson-row"><span>Unit 1 test</span><span class="lk">15 questions · 30 minutes · Prep 1</span></div></div>
+        <div style="display:grid;gap:8px" id="exlist"><div class="lesson-row"><span>The algebraic term — quick exam</span><span class="lk">5 questions · 10 minutes · Prep 1</span></div><div class="lesson-row"><span>The algebraic expression — quick exam</span><span class="lk">5 questions · 10 minutes · Prep 1</span></div><div class="lesson-row"><span>Unit 1 test</span><span class="lk">15 questions · 30 minutes · Prep 1</span></div></div>
+        <p class="note" id="exmsg" style="margin:10px 0 0" hidden></p>
       </div>
       <div class="panel">
         <h3>Class results</h3>
@@ -65,7 +66,19 @@
       <a class="btn btn-line btn-sm" style="margin-top:16px;width:100%" href="dashboard.html">Student dashboard</a>
     </div>
   </div>
-</section>
+</section><script>
+window.mkExam=function(){
+  var f=document.getElementById('exf'); if(!f) return;
+  var v=[].map.call(f.querySelectorAll('input,select'),function(el){return (el.value||'').trim()});
+  var list=document.getElementById('exlist'), msg=document.getElementById('exmsg');
+  if(!v[0]){ if(msg){msg.hidden=false;msg.textContent='Give the exam a name first.';} return; }
+  var row=document.createElement('div'); row.className='lesson-row';
+  var a=document.createElement('span'); a.textContent=v[0];
+  var b=document.createElement('span'); b.className='lk'; b.textContent=v[3]+' · '+v[4]+' · '+v[1];
+  row.appendChild(a); row.appendChild(b); list.appendChild(row);
+  if(msg){msg.hidden=false;msg.textContent='Added to your exams. Nothing is sent anywhere: this page runs in the browser.';}
+};
+</script>
 <footer class="ft">
   <div class="wrap">
     <div class="ft-in">

@@ -39,7 +39,7 @@
       <img src="assets/img/mark-192.png" alt="" width="56" height="56" style="margin-bottom:16px">
       <h1 style="font-size:1.8rem">تسجيل الدخول</h1>
       <p class="lede" style="font-size:.95rem;margin-top:8px">استخدم الحساب اللي سجلت بيه في الحصة.</p>
-      <form style="margin-top:22px" onsubmit="return false">
+      <form style="margin-top:22px" onsubmit="event.preventDefault();location.href='dashboard.ar.html'">
         <div class="field"><label for="em">البريد الإلكتروني</label><input id="em" type="email" placeholder="name@example.com" autocomplete="email"></div>
         <div class="field"><label for="pw">كلمة السر</label><input id="pw" type="password" placeholder="••••••••" autocomplete="current-password"></div>
         <button class="btn btn-solid" style="width:100%;margin-top:6px" type="submit">دخول</button>

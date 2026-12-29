@@ -39,7 +39,7 @@
       <img src="assets/img/mark-192.png" alt="" width="56" height="56" style="margin-bottom:16px">
       <h1 style="font-size:1.8rem">Sign in</h1>
       <p class="lede" style="font-size:.95rem;margin-top:8px">Use the account you registered with in class.</p>
-      <form style="margin-top:22px" onsubmit="return false">
+      <form style="margin-top:22px" onsubmit="event.preventDefault();location.href='dashboard.html'">
         <div class="field"><label for="em">Email</label><input id="em" type="email" placeholder="name@example.com" autocomplete="email"></div>
         <div class="field"><label for="pw">Password</label><input id="pw" type="password" placeholder="••••••••" autocomplete="current-password"></div>
         <button class="btn btn-solid" style="width:100%;margin-top:6px" type="submit">Sign in</button>

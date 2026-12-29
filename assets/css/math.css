@@ -459,3 +459,6 @@ html[dir="rtl"] .ft-row svg{transform:scaleX(-1)}
 .qz-score{font-family:var(--mono);font-size:.9rem;color:var(--ink-2)}
 .qz-score b{font-size:1.2rem;color:var(--ink)}
 @media(max-width:640px){.cp,.qz{padding:15px 14px 17px}.cp-q{font-size:.98rem}}
+
+.qi-q>.qi-t{flex:1;min-width:0}
+.qi-n{unicode-bidi:isolate}
