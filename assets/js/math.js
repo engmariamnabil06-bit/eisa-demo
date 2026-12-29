@@ -312,3 +312,30 @@
     }
   }
 })();
+
+/* mobile menu: opens the header links and the language switch below 820px */
+(function () {
+  var btn = document.querySelector('.navbtn');
+  var panel = document.getElementById('mnav');
+  if (!btn || !panel) return;
+  function set(open) {
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    panel.hidden = !open;
+  }
+  btn.addEventListener('click', function (ev) {
+    ev.stopPropagation();
+    set(panel.hidden);
+  });
+  panel.addEventListener('click', function (ev) {
+    if (ev.target.closest('a')) set(false);
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && !panel.hidden) { set(false); btn.focus(); }
+  });
+  document.addEventListener('click', function (ev) {
+    if (!panel.hidden && !panel.contains(ev.target) && !btn.contains(ev.target)) set(false);
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 820) set(false);
+  });
+})();
