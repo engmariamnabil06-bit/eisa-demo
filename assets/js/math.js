@@ -42,6 +42,25 @@
   });
 
 
+  /* course cards: build the player in place only when the card is clicked */
+  document.querySelectorAll('.lcard .thumb[data-vid]').forEach(function (thumb) {
+    thumb.addEventListener('click', function (ev) {
+      var btn = thumb.querySelector('.vcard');
+      if (!btn || thumb.dataset.loaded === '1') return;
+      ev.preventDefault();
+      thumb.dataset.loaded = '1';
+      var id = thumb.getAttribute('data-vid');
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+      frame.title = thumb.getAttribute('data-title') || 'Lesson video';
+      frame.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+      frame.allowFullscreen = true;
+      frame.setAttribute('loading', 'eager');
+      btn.remove();
+      thumb.insertBefore(frame, thumb.firstChild);
+    });
+  });
+
   /* youtube facade: swap in the player only when the student presses play */
   var player = document.getElementById('player');
   if (player) {
