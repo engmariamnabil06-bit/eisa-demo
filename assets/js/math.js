@@ -124,7 +124,7 @@
         yt = new YT.Player(host, {
           videoId: lessonEl.getAttribute('data-vid'),
           host: 'https://www.youtube-nocookie.com',
-          playerVars: { rel: 0, playsinline: 1, origin: location.origin },
+          playerVars: { autoplay: 1, rel: 0, playsinline: 1, origin: location.origin },
           events: {
             onReady: function (e) { e.target.playVideo(); },
             onStateChange: function (e) {
