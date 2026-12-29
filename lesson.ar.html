@@ -44,8 +44,28 @@
 <section class="sec" style="border-bottom:none">
   <div class="wrap lgrid">
     <div>
-      <div class="video">
-        <iframe src="https://www.youtube-nocookie.com/embed/DvIMVYyKsKs?rel=0" title="The ALgebraic term" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <div class="video" id="player" data-vid="DvIMVYyKsKs" data-title="The ALgebraic term" data-cp="105">
+        <button class="vplay" type="button" aria-label="شغّل: The ALgebraic term">
+          <img src="https://i.ytimg.com/vi/DvIMVYyKsKs/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/DvIMVYyKsKs/hqdefault.jpg'" alt="" width="1280" height="720">
+          <span class="vbtn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span>
+          <span class="vnote">5:49 · وقفة 1:45</span>
+        </button>
+        <div class="cp-veil" id="cp-veil" hidden><span>الفيديو واقف عند الوقفة. جاوب على السؤال اللي تحت علشان يكمل.</span></div>
+      </div>
+      
+      <div class="cp" id="cp" data-ok="صح. الأرقام اللي بتتضرب هي العوامل، والـ30 هو حاصل الضرب." data-why="الأرقام اللي بتتضرب اسمها عوامل، والناتج اسمه حاصل ضرب. الدرس بيستخدم نفس الكلمة لأجزاء الحد: العامل العددي والعامل الجبري." hidden>
+        <div class="cp-head"><span class="cp-tag">وقفة · <span class="mono" dir="ltr">1:45</span></span><span class="cp-note">الفيديو بيقف هنا لحد ما تجاوب.</span></div>
+        <p class="cp-q">في 5 × 3 × 2 = 30، الـ5 والـ3 والـ2 اسمهم إيه؟</p>
+        <div class="opts" id="cp-opts" data-answer="0"><div class="opt" data-k="0"><span class="ol">A</span><span class="mono">عوامل</span><span class="mk"></span></div><div class="opt" data-k="1"><span class="ol">B</span><span class="mono">حاصل ضرب</span><span class="mk"></span></div><div class="opt" data-k="2"><span class="ol">C</span><span class="mono">حدود</span><span class="mk"></span></div><div class="opt" data-k="3"><span class="ol">D</span><span class="mono">معاملات</span><span class="mk"></span></div></div>
+        <p class="cp-fb" id="cp-fb" hidden></p>
+      </div>
+      
+      <div class="qz" id="qz" hidden>
+        <div class="cp-head"><span class="cp-tag">كويز · الدرس ده</span><span class="cp-note">4 أسئلة</span></div>
+        <p class="cp-q">أربع أسئلة على الفيديو اللي لسه شفته. جاوب عليهم كلهم وبعدين صحّح.</p>
+        <div class="qlist"><div class="qi" data-answer="0"><p class="qi-q"><span class="qi-n mono">1</span>في الحد 5xy، العامل العددي هو إيه؟</p><div class="opts"><div class="opt" data-k="0"><span class="ol">A</span><span class="mono">5</span><span class="mk"></span></div><div class="opt" data-k="1"><span class="ol">B</span><span class="mono">xy</span><span class="mk"></span></div><div class="opt" data-k="2"><span class="ol">C</span><span class="mono">x</span><span class="mk"></span></div><div class="opt" data-k="3"><span class="ol">D</span><span class="mono">y</span><span class="mk"></span></div></div><p class="qi-why" hidden>العامل العددي هو الرقم المكتوب في الحد: 5. والـxy هو العامل الجبري.</p></div><div class="qi" data-answer="1"><p class="qi-q"><span class="qi-n mono">2</span>في الحد 5xy، العامل الجبري هو إيه؟</p><div class="opts"><div class="opt" data-k="0"><span class="ol">A</span><span class="mono">5</span><span class="mk"></span></div><div class="opt" data-k="1"><span class="ol">B</span><span class="mono">xy</span><span class="mk"></span></div><div class="opt" data-k="2"><span class="ol">C</span><span class="mono">5x</span><span class="mk"></span></div><div class="opt" data-k="3"><span class="ol">D</span><span class="mono">y</span><span class="mk"></span></div></div><p class="qi-why" hidden>العامل الجبري هو الجزء المتغير: xy. والـ5 هو العامل العددي.</p></div><div class="qi" data-answer="2"><p class="qi-q"><span class="qi-n mono">3</span>أنهي واحد في دول حد جبري واحد؟</p><div class="opts"><div class="opt" data-k="0"><span class="ol">A</span><span class="mono">3x − 4y + 5</span><span class="mk"></span></div><div class="opt" data-k="1"><span class="ol">B</span><span class="mono">x + y</span><span class="mk"></span></div><div class="opt" data-k="2"><span class="ol">C</span><span class="mono">7a²b</span><span class="mk"></span></div><div class="opt" data-k="3"><span class="ol">D</span><span class="mono">2x + 3</span><span class="mk"></span></div></div><p class="qi-why" hidden>الحد مفيش جواه جمع ولا طرح. 3x − 4y + 5 و x + y و 2x + 3 فيهم + أو −، يعني تعابير. 7a²b أرقام ومتغيرات مضروبة: حد واحد.</p></div><div class="qi" data-answer="2"><p class="qi-q"><span class="qi-n mono">4</span>في 3x − 4y + 5، أنهي جزء هو الحد المطلق (constant term)؟</p><div class="opts"><div class="opt" data-k="0"><span class="ol">A</span><span class="mono">3x</span><span class="mk"></span></div><div class="opt" data-k="1"><span class="ol">B</span><span class="mono">−4y</span><span class="mk"></span></div><div class="opt" data-k="2"><span class="ol">C</span><span class="mono">5</span><span class="mk"></span></div><div class="opt" data-k="3"><span class="ol">D</span><span class="mono">3</span><span class="mk"></span></div></div><p class="qi-why" hidden>الحد المطلق هو اللي مفيش فيه متغير: 5. أما 3x و −4y فيهم متغيرات.</p></div></div>
+        <div class="qz-foot"><button class="btn btn-sm" type="button" id="qz-check" data-check="صحّح الإجابات" data-again="جرّب تاني">صحّح الإجابات</button>
+          <span class="qz-score" id="qz-score" hidden><span class="qz-lbl">النتيجة</span> <b>0</b> من 4</span></div>
       </div>
       <div class="vmeta">
         <span class="mono" dir="ltr">The ALgebraic term</span>
@@ -86,7 +106,6 @@
         </div>
         <p class="ft-tag">رياضيات بالإنجليزية · من الثالث الابتدائي لأولى إعدادي</p>
         <div class="ft-credit">
-          <a class="ft-planet" href="https://edukova-ten.vercel.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="6.4"/><ellipse cx="12" cy="12" rx="10.4" ry="4" transform="rotate(-18 12 12)"/></svg>Powered by Edukova</a>
           <a class="ft-name" href="https://mariamnabilawad.vercel.app/" target="_blank" rel="noopener">Built by Mariam Nabil Awad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" width="12" height="12"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </div>

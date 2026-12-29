@@ -61,21 +61,172 @@
     });
   });
 
-  /* youtube facade: swap in the player only when the student presses play */
-  var player = document.getElementById('player');
-  if (player) {
-    player.addEventListener('click', function () {
-      if (player.dataset.loaded === '1') return;
-      player.dataset.loaded = '1';
-      var id = player.getAttribute('data-vid');
-      var frame = document.createElement('iframe');
-      frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
-      frame.title = player.getAttribute('data-title') || 'Lesson video';
-      frame.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-      frame.allowFullscreen = true;
-      player.innerHTML = '';
-      player.appendChild(frame);
+  /* lesson page: real player with a checkpoint and an end-of-lesson quiz */
+  var lessonEl = document.getElementById('player');
+  if (lessonEl) {
+    var CP = parseInt(lessonEl.getAttribute('data-cp') || '0', 10);
+    var cpBox = document.getElementById('cp');
+    var cpFb = document.getElementById('cp-fb');
+    var cpOpts = document.getElementById('cp-opts');
+    var veil = document.getElementById('cp-veil');
+    var qzBox = document.getElementById('qz');
+    var yt = null, answered = false, cpShown = false, quizShown = false;
+
+    function loadApi(cb) {
+      if (window.YT && window.YT.Player) { cb(); return; }
+      window.__ytq = window.__ytq || [];
+      window.__ytq.push(cb);
+      if (document.getElementById('yt-api')) return;
+      var sc = document.createElement('script');
+      sc.id = 'yt-api';
+      sc.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(sc);
+      window.onYouTubeIframeAPIReady = function () {
+        var q = window.__ytq || [];
+        window.__ytq = [];
+        q.forEach(function (f) { try { f(); } catch (err) {} });
+      };
+    }
+
+    function showCheckpoint() {
+      if (answered || cpShown || !cpBox) return;
+      cpShown = true;
+      cpBox.hidden = false;
+      if (veil) veil.hidden = false;
+      lessonEl.classList.add('is-paused');
+      cpBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function passCheckpoint() {
+      answered = true;
+      if (veil) veil.hidden = true;
+      lessonEl.classList.remove('is-paused');
+    }
+
+    function showQuiz() {
+      if (quizShown || !qzBox) return;
+      quizShown = true;
+      if (veil) veil.hidden = true;
+      lessonEl.classList.remove('is-paused');
+      qzBox.hidden = false;
+      qzBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    lessonEl.addEventListener('click', function () {
+      if (yt) return;
+      var facade = lessonEl.querySelector('.vplay');
+      if (!facade) return;
+      facade.remove();
+      var host = document.createElement('div');
+      host.id = 'ytplayer';
+      lessonEl.insertBefore(host, lessonEl.firstChild);
+      loadApi(function () {
+        yt = new YT.Player(host, {
+          videoId: lessonEl.getAttribute('data-vid'),
+          host: 'https://www.youtube-nocookie.com',
+          playerVars: { rel: 0, playsinline: 1, origin: location.origin },
+          events: {
+            onReady: function (e) { e.target.playVideo(); },
+            onStateChange: function (e) {
+              if (e.data === 0) { answered = true; showQuiz(); }
+            }
+          }
+        });
+        setInterval(function () {
+          if (!yt || !yt.getCurrentTime) return;
+          if (answered || !CP) return;
+          var t = yt.getCurrentTime();
+          var st = yt.getPlayerState();
+          if (t >= CP) {
+            if (st === 1 || st === 3) { yt.pauseVideo(); }
+            showCheckpoint();
+          }
+        }, 400);
+      });
     });
+
+    if (cpBox && cpOpts) {
+      cpBox.addEventListener('click', function (ev) {
+        var opt = ev.target.closest('.opt');
+        if (!opt || answered) return;
+        var answer = cpOpts.getAttribute('data-answer');
+        var k = opt.getAttribute('data-k');
+        var mk = opt.querySelector('.mk');
+        if (k === answer) {
+          opt.classList.add('right');
+          if (mk) mk.textContent = '\u2713';
+          if (cpFb) {
+            cpFb.hidden = false;
+            cpFb.className = 'cp-fb ok';
+            cpFb.textContent = cpBox.getAttribute('data-ok') || '';
+          }
+          passCheckpoint();
+          setTimeout(function () {
+            if (cpBox) cpBox.hidden = true;
+            if (yt && yt.playVideo) yt.playVideo();
+          }, 1500);
+        } else {
+          opt.classList.add('wrong');
+          if (mk) mk.textContent = '\u2715';
+          if (cpFb) {
+            cpFb.hidden = false;
+            cpFb.className = 'cp-fb no';
+            cpFb.textContent = cpBox.getAttribute('data-why') || '';
+          }
+        }
+      });
+    }
+
+    if (qzBox) {
+      var check = document.getElementById('qz-check');
+      qzBox.addEventListener('click', function (ev) {
+        var opt = ev.target.closest('.opt');
+        if (!opt || qzBox.dataset.done === '1') return;
+        var qi = opt.closest('.qi');
+        if (!qi || qi.querySelector('.opt.sel')) return;
+        opt.classList.add('sel');
+        var mk = opt.querySelector('.mk');
+        if (mk) mk.textContent = '\u2713';
+        qi.dataset.pick = opt.getAttribute('data-k');
+      });
+      if (check) check.addEventListener('click', function () {
+        var qis = qzBox.querySelectorAll('.qi');
+        if (qzBox.dataset.done === '1') {
+          qzBox.dataset.done = '0';
+          qis.forEach(function (qi) {
+            qi.dataset.pick = '';
+            qi.querySelectorAll('.opt').forEach(function (o) {
+              o.classList.remove('sel', 'right', 'wrong');
+              var m = o.querySelector('.mk');
+              if (m) m.textContent = '';
+            });
+            var w = qi.querySelector('.qi-why');
+            if (w) w.hidden = true;
+          });
+          var sc = document.getElementById('qz-score');
+          if (sc) sc.hidden = true;
+          check.textContent = check.getAttribute('data-check') || '';
+          return;
+        }
+        qzBox.dataset.done = '1';
+        var score = 0;
+        qis.forEach(function (qi) {
+          var correct = qi.getAttribute('data-answer');
+          qi.querySelectorAll('.opt').forEach(function (o) {
+            var k = o.getAttribute('data-k');
+            var m = o.querySelector('.mk');
+            if (k === correct) { o.classList.add('right'); if (m) m.textContent = '\u2713'; }
+            if (k === qi.dataset.pick && k !== correct) { o.classList.add('wrong'); if (m) m.textContent = '\u2715'; }
+          });
+          if (qi.dataset.pick === correct) score++;
+          var w = qi.querySelector('.qi-why');
+          if (w) w.hidden = false;
+        });
+        var out = document.getElementById('qz-score');
+        if (out) { out.hidden = false; out.querySelector('b').textContent = score; }
+        check.textContent = check.getAttribute('data-again') || '';
+      });
+    }
   }
 
   /* single practice question on the lesson page */

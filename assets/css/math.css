@@ -434,3 +434,28 @@ html[dir="rtl"] .hero h1{letter-spacing:0}
 html[dir="rtl"] .eyebrow::before{order:2}
 html[dir="rtl"] .board-plot .lbl{font-family:var(--mono)}
 html[dir="rtl"] .ft-row svg{transform:scaleX(-1)}
+
+/* lesson checkpoint + end-of-lesson quiz */
+.cp,.qz{margin-top:16px;border:1px solid var(--rule);border-radius:14px;background:#fff;padding:18px 18px 20px}
+.cp[hidden],.qz[hidden]{display:none}
+.cp{border-color:#F0C86B;background:#FFFDF5;box-shadow:0 18px 40px -28px rgba(14,34,51,.5)}
+.qz{border-color:#9CC7F0;background:#F7FBFF}
+.cp-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.cp-tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.qz .cp-tag{color:var(--blue)}
+.cp-note{font-size:.78rem;color:var(--ink-3)}
+.cp-q{font-size:1.02rem;font-weight:600;margin:0 0 12px;line-height:1.5}
+.cp-fb{margin:12px 0 0;font-size:.9rem;line-height:1.6;color:var(--ink-2);border-inline-start:3px solid var(--rule);padding-inline-start:12px}
+.cp-fb.ok{border-color:var(--green);color:#2F6B1E}
+.cp-fb.no{border-color:var(--red);color:#8C2B2B}
+.cp-veil{position:absolute;inset:0;z-index:4;display:grid;place-items:center;text-align:center;padding:18px;background:rgba(9,20,30,.62);color:#fff;font-size:.9rem;line-height:1.5}
+.cp-veil[hidden]{display:none}
+.cp-veil span{max-width:34ch}
+.qlist{display:grid;gap:18px;margin-top:6px}
+.qi-q{font-size:.96rem;font-weight:600;margin:0 0 8px;display:flex;gap:8px;align-items:baseline;line-height:1.5}
+.qi-n{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:5px;background:var(--paper-2);font-size:.72rem;flex:none}
+.qi-why{margin:8px 0 0;font-size:.85rem;line-height:1.55;color:var(--ink-2)}
+.qz-foot{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+.qz-score{font-family:var(--mono);font-size:.9rem;color:var(--ink-2)}
+.qz-score b{font-size:1.2rem;color:var(--ink)}
+@media(max-width:640px){.cp,.qz{padding:15px 14px 17px}.cp-q{font-size:.98rem}}
