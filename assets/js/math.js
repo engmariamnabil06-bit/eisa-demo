@@ -112,6 +112,8 @@
       qzBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
+    loadApi(function () {});
+
     lessonEl.addEventListener('click', function () {
       if (yt) return;
       var facade = lessonEl.querySelector('.vplay');
