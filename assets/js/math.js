@@ -339,3 +339,73 @@
     if (window.innerWidth > 820) set(false);
   });
 })();
+
+/* typing headline */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var h = document.querySelector('.type-h');
+  if (!h || reduce) return;
+  var full = h.textContent.trim();
+  if (full.length < 8) return;
+  h.setAttribute('aria-label', full);
+  var caret = document.createElement('span');
+  caret.className = 'caret'; caret.setAttribute('aria-hidden', 'true');
+  h.textContent = '';
+  h.appendChild(caret);
+  var i = 0;
+  function step() {
+    if (i >= full.length) { h.setAttribute('aria-hidden', 'false'); return; }
+    caret.insertAdjacentText('beforebegin', full.charAt(i++));
+    setTimeout(step, 26 + Math.random() * 34);
+  }
+  setTimeout(step, 320);
+})();
+
+/* teacher dashboard: real local upload for videos and material */
+(function () {
+  function human(n) {
+    if (n > 1048576) return (n / 1048576).toFixed(1) + ' MB';
+    if (n > 1024) return Math.round(n / 1024) + ' KB';
+    return n + ' B';
+  }
+  function wire(inputId, listId, dropId, acceptVideo) {
+    var input = document.getElementById(inputId);
+    var list = document.getElementById(listId);
+    var drop = document.getElementById(dropId);
+    if (!input || !list || !drop) return;
+    function addRow(file) {
+      var row = document.createElement('div');
+      row.className = 'uprow';
+      var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = file.name;
+      var sz = document.createElement('span'); sz.className = 'sz'; sz.textContent = human(file.size);
+      var bar = document.createElement('span'); bar.className = 'bar2';
+      var rm = document.createElement('button'); rm.type = 'button'; rm.className = 'rm'; rm.textContent = '×';
+      rm.setAttribute('aria-label', 'remove');
+      rm.addEventListener('click', function () { row.remove(); });
+      row.appendChild(nm); row.appendChild(sz); row.appendChild(rm); row.appendChild(bar);
+      list.appendChild(row);
+      var reader = new FileReader();
+      reader.onprogress = function (e) {
+        if (e.lengthComputable) bar.style.width = Math.round(e.loaded / e.total * 100) + '%';
+      };
+      reader.onload = function () { bar.style.width = '100%'; sz.textContent = human(file.size) + ' ✓'; };
+      reader.readAsArrayBuffer(file);
+    }
+    input.addEventListener('change', function () {
+      [].forEach.call(input.files, addRow);
+      input.value = '';
+    });
+    ['dragenter', 'dragover'].forEach(function (ev) {
+      drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); });
+    });
+    ['dragleave', 'drop'].forEach(function (ev) {
+      drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); });
+    });
+    drop.addEventListener('drop', function (e) {
+      if (!e.dataTransfer) return;
+      [].forEach.call(e.dataTransfer.files, addRow);
+    });
+  }
+  wire('vf', 'vlist', 'vd', true);
+  wire('mf', 'mlist', 'md', false);
+})();

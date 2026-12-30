@@ -489,3 +489,38 @@ html[dir="rtl"] .ft-row svg{transform:scaleX(-1)}
 
 .qi-q>.qi-t{flex:1;min-width:0}
 .qi-n{unicode-bidi:isolate}
+
+/* ---------- packages ---------- */
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pack{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);padding:24px 22px 22px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.pack h3{margin:14px 0 4px;font-size:1.12rem}
+.pack-tag{margin:0 0 14px;color:var(--ink-3);font-size:.86rem}
+.pack-list{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:9px;font-size:.92rem;color:var(--ink-2)}
+.pack-list li{position:relative;padding-inline-start:22px}
+.pack-list li::before{content:"";position:absolute;inset-inline-start:0;top:.45em;width:10px;height:10px;border-radius:3px;background:var(--blue);opacity:.85}
+.pack .btn{margin-top:auto;justify-content:center}
+.pack-ai{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--blue);background:rgba(29,95,208,.08);border:1px solid rgba(29,95,208,.22);border-radius:999px;padding:4px 10px;width:max-content}
+.pack-ai::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+@media (max-width:900px){.packs{grid-template-columns:1fr}}
+
+/* ---------- teacher uploads ---------- */
+.drop{display:grid;gap:4px;justify-items:center;text-align:center;padding:22px 16px;border:1.5px dashed var(--rule);
+  border-radius:12px;background:var(--paper-2);cursor:pointer;transition:border-color .18s,background .18s}
+.drop:hover,.drop.over{border-color:var(--blue);background:rgba(29,95,208,.06)}
+.drop b{font-weight:600;font-size:.94rem}
+.drop .note{font-size:.78rem;color:var(--ink-3)}
+.uplist{display:grid;gap:8px;margin-top:12px}
+.uprow{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--rule-2);border-radius:10px;padding:10px 12px;font-size:.86rem}
+.uprow .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.uprow .sz{font-family:var(--mono);font-size:.74rem;color:var(--ink-3)}
+.uprow .bar2{position:absolute;inset-inline-start:0;bottom:0;height:2px;background:var(--blue);width:0;transition:width .2s}
+.uprow{position:relative;overflow:hidden}
+.uprow .rm{border:0;background:none;color:var(--ink-3);cursor:pointer;font-size:1rem;line-height:1;padding:2px 4px}
+.uprow .rm:hover{color:var(--red)}
+
+/* ---------- typing headline ---------- */
+.type-h .caret{display:inline-block;width:.06em;height:1em;background:var(--blue);margin-inline-start:.06em;
+  transform:translateY(.12em);animation:blink 1s steps(1) infinite}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}

@@ -49,7 +49,7 @@
   <div class="wrap">
     <div class="crumbs"><a href="index.html">Home</a> / <span>Teacher dashboard</span></div>
     
-    <h1>Exams and class results</h1>
+    <h1 class="type-h">Exams and class results</h1>
     <p class="lede"></p>
   </div>
 </section>
@@ -60,6 +60,22 @@
         <h3>Set an exam</h3>
         <div id="exf" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px"><div class="field"><label>Exam name</label><input type="text" value="The algebraic term — quick exam"></div><div class="field"><label>Grade</label><select><option>Prep 1</option><option>Grade 6</option><option>Grade 5</option><option>Grade 3</option></select></div><div class="field"><label>Unit</label><select><option>The algebraic term and expression</option><option>Simplifying expressions</option><option>Formulas and proportion</option><option>Factorising</option></select></div><div class="field"><label>Questions</label><select><option>5</option><option>10</option><option>15</option><option>20</option></select></div><div class="field"><label>Time allowed</label><select><option>10 minutes</option><option>20 minutes</option><option>30 minutes</option><option>45 minutes</option></select></div></div>
         <button class="btn btn-solid btn-sm" style="margin-top:8px" type="button" onclick="window.mkExam&&window.mkExam()">Create the exam</button>
+      </div>
+      <div class="panel">
+        <h3>Upload a lesson video</h3>
+        <label class="drop" id="vd" for="vf">
+          <input id="vf" type="file" accept="video/*" hidden>
+          <b>Choose a video or drop it here</b>
+          <span class="note">MP4 / MOV — it stays in this browser</span>
+        </label>
+        <div class="uplist" id="vlist"></div>
+        <h3 style="margin-top:22px">Upload material</h3>
+        <label class="drop" id="md" for="mf">
+          <input id="mf" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.png,.jpg,.jpeg" multiple hidden>
+          <b>Choose files or drop them here</b>
+          <span class="note">PDF / Word / PowerPoint / images — they stay in this browser</span>
+        </label>
+        <div class="uplist" id="mlist"></div>
       </div>
       <div class="panel">
         <h3>Your exams</h3>
@@ -99,7 +115,7 @@ window.mkExam=function(){
           <img src="assets/img/mark-192.png" alt="" width="46" height="46">
           <b class="ft-wordmark">Math · Mr Ahmed Eisa</b>
         </div>
-        <p class="ft-tag">Math in English · Grades 3 to Prep 1</p>
+        <p class="ft-tag">Math in English · Grades 3, 5, 6 and Prep 1</p>
         <div class="ft-credit">
           <a class="ft-name" href="https://mariamnabilawad.vercel.app/" target="_blank" rel="noopener">Built by Mariam Nabil Awad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" width="12" height="12"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>

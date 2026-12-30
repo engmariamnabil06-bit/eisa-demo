@@ -49,7 +49,7 @@
   <div class="wrap">
     <div class="crumbs"><a href="index.ar.html">الرئيسية</a> / <span>لوحة المدرس</span></div>
     
-    <h1>الامتحانات ونتايج الفصل</h1>
+    <h1 class="type-h">الامتحانات ونتايج الفصل</h1>
     <p class="lede"></p>
   </div>
 </section>
@@ -60,6 +60,22 @@
         <h3>اعمل امتحان</h3>
         <div id="exf" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px"><div class="field"><label>اسم الامتحان</label><input type="text" value="الحد الجبري — امتحان سريع"></div><div class="field"><label>الصف</label><select><option>أولى إعدادي</option><option>السادس الابتدائي</option><option>الخامس الابتدائي</option><option>الثالث الابتدائي</option></select></div><div class="field"><label>الوحدة</label><select><option>الحد والتعبير الجبري</option><option>تبسيط التعابير</option><option>الصيغ والتناسب</option><option>التحليل</option></select></div><div class="field"><label>عدد الأسئلة</label><select><option>٥</option><option>١٠</option><option>١٥</option><option>٢٠</option></select></div><div class="field"><label>الوقت</label><select><option>١٠ دقايق</option><option>٢٠ دقيقة</option><option>٣٠ دقيقة</option><option>٤٥ دقيقة</option></select></div></div>
         <button class="btn btn-solid btn-sm" style="margin-top:8px" type="button" onclick="window.mkExam&&window.mkExam()">أنشئ الامتحان</button>
+      </div>
+      <div class="panel">
+        <h3>ارفع فيديو درس</h3>
+        <label class="drop" id="vd" for="vf">
+          <input id="vf" type="file" accept="video/*" hidden>
+          <b>اختار فيديو أو اسحبه هنا</b>
+          <span class="note">MP4 / MOV — بيفضل على المتصفح ده</span>
+        </label>
+        <div class="uplist" id="vlist"></div>
+        <h3 style="margin-top:22px">ارفع ماتيريال</h3>
+        <label class="drop" id="md" for="mf">
+          <input id="mf" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.png,.jpg,.jpeg" multiple hidden>
+          <b>اختار ملفات أو اسحبها هنا</b>
+          <span class="note">PDF / Word / PowerPoint / صور — بتفضل على المتصفح ده</span>
+        </label>
+        <div class="uplist" id="mlist"></div>
       </div>
       <div class="panel">
         <h3>امتحاناتك</h3>
@@ -99,7 +115,7 @@ window.mkExam=function(){
           <img src="assets/img/mark-192.png" alt="" width="46" height="46">
           <b class="ft-wordmark">ماث · مستر أحمد عيسى</b>
         </div>
-        <p class="ft-tag">رياضيات بالإنجليزية · من الثالث الابتدائي لأولى إعدادي</p>
+        <p class="ft-tag">رياضيات بالإنجليزية · تالتة وخامسة وسادسة ابتدائي وأولى إعدادي</p>
         <div class="ft-credit">
           <a class="ft-name" href="https://mariamnabilawad.vercel.app/" target="_blank" rel="noopener">Built by Mariam Nabil Awad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" width="12" height="12"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
