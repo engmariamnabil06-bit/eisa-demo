@@ -409,3 +409,60 @@
   wire('vf', 'vlist', 'vd', true);
   wire('mf', 'mlist', 'md', false);
 })();
+
+/* lesson AI panel: works from the lesson's own content on the page */
+(function () {
+  var out = document.getElementById('aiout');
+  var btns = document.querySelectorAll('[data-ai]');
+  if (!out || !btns.length) return;
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
+  function clear() { out.innerHTML = ''; }
+  [].forEach.call(btns, function (b) {
+    b.addEventListener('click', function () {
+      var kind = b.getAttribute('data-ai');
+      clear();
+      out.appendChild(el('h4', 'ai-h', b.textContent.trim()));
+      if (kind === 'explain') {
+        var ps = document.querySelectorAll('.prose p');
+        for (var i = 0; i < Math.min(2, ps.length); i++) out.appendChild(el('p', 'ai-p', ps[i].textContent.trim()));
+        if (!ps.length) out.appendChild(el('p', 'ai-p', '—'));
+      } else if (kind === 'notes') {
+        var list = el('ul', 'ai-list');
+        document.querySelectorAll('.prose h2, .prose h3').forEach(function (hd) {
+          var li = document.createElement('li');
+          var b2 = el('b', '', hd.textContent.trim());
+          li.appendChild(b2);
+          var nx = hd.nextElementSibling;
+          if (nx && nx.tagName === 'P') {
+            var t = nx.textContent.trim();
+            li.appendChild(document.createTextNode(' — ' + t.slice(0, 150) + (t.length > 150 ? '…' : '')));
+          }
+          list.appendChild(li);
+        });
+        out.appendChild(list);
+      } else {
+        var qs = [].slice.call(document.querySelectorAll('#qz .qi')).slice(0, 3);
+        qs.forEach(function (qi) {
+          var c = qi.cloneNode(true);
+          c.querySelectorAll('.opt').forEach(function (o) {
+            o.classList.remove('sel', 'right', 'wrong');
+            var m = o.querySelector('.mk'); if (m) m.textContent = '';
+          });
+          var why = c.querySelector('.qi-why'); if (why) why.hidden = true;
+          c.addEventListener('click', function (ev) {
+            var o = ev.target.closest('.opt');
+            if (!o || c.dataset.done === '1') return;
+            c.dataset.done = '1';
+            var correct = c.getAttribute('data-answer');
+            c.querySelectorAll('.opt').forEach(function (x) {
+              var k = x.getAttribute('data-k'), m = x.querySelector('.mk');
+              if (k === correct) { x.classList.add('right'); if (m) m.textContent = '\u2713'; }
+              if (x === o && k !== correct) { x.classList.add('wrong'); if (m) m.textContent = '\u2715'; }
+            });
+          });
+          out.appendChild(c);
+        });
+      }
+    });
+  });
+})();
