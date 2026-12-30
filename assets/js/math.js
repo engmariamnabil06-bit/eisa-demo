@@ -340,25 +340,29 @@
   });
 })();
 
-/* typing headline */
+/* typing headline: types the hero headline, then puts the original markup back */
 (function () {
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var h = document.querySelector('.type-h');
-  if (!h || reduce) return;
-  var full = h.textContent.trim();
+  var h = document.querySelector('.hero h1') || document.querySelector('h1.type-h');
+  if (!h) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var html = h.innerHTML;
+  var full = h.textContent.replace(/\s+/g, ' ').trim();
   if (full.length < 8) return;
   h.setAttribute('aria-label', full);
+  h.textContent = '';
   var caret = document.createElement('span');
   caret.className = 'caret'; caret.setAttribute('aria-hidden', 'true');
-  h.textContent = '';
   h.appendChild(caret);
   var i = 0;
   function step() {
-    if (i >= full.length) { h.setAttribute('aria-hidden', 'false'); return; }
+    if (i >= full.length) {
+      h.innerHTML = html;
+      return;
+    }
     caret.insertAdjacentText('beforebegin', full.charAt(i++));
-    setTimeout(step, 26 + Math.random() * 34);
+    setTimeout(step, 24 + Math.random() * 30);
   }
-  setTimeout(step, 320);
+  setTimeout(step, 260);
 })();
 
 /* teacher dashboard: real local upload for videos and material */
